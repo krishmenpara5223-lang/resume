@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krish Menpara — Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0e3654;
+    --bg-deep: #082a41;
+    --grid: rgba(255,255,255,0.055);
+    --grid-strong: rgba(255,255,255,0.12);
+    --ink: #eaf3fb;
+    --ink-dim: #90aec6;
+    --ink-faint: #5f7f98;
+    --accent: #e8a33d;
+    --accent-soft: rgba(232,163,61,0.16);
+    --cyan: #79d6e8;
+    --panel: rgba(255,255,255,0.03);
+    --panel-border: rgba(255,255,255,0.14);
+    --radius: 2px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(0deg, var(--grid) 0, var(--grid) 1px, transparent 1px, transparent 32px),
+      repeating-linear-gradient(90deg, var(--grid) 0, var(--grid) 1px, transparent 1px, transparent 32px),
+      radial-gradient(ellipse at 20% 0%, rgba(255,255,255,0.05), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  /* ---------- layout shell ---------- */
+  .sheet{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 28px 120px;
+    position: relative;
+  }
+
+  @media (min-width: 900px){
+    .sheet{ padding-left: 120px; }
+  }
+
+  /* ---------- side nav (dimension rail) ---------- */
+  .rail{
+    display:none;
+  }
+  @media (min-width: 900px){
+    .rail{
+      display:flex;
+      flex-direction:column;
+      gap: 2px;
+      position: fixed;
+      left: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+    }
+    .rail-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 9px 6px;
+      cursor:pointer;
+      background:none;
+      border:none;
+      text-align:left;
+      color: var(--ink-faint);
+      font-family:'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      transition: color .25s ease;
+    }
+    .rail-item .tick{
+      width: 14px;
+      height: 1px;
+      background: var(--ink-faint);
+      flex-shrink:0;
+      transition: all .25s ease;
+    }
+    .rail-item.active{ color: var(--accent); }
+    .rail-item.active .tick{ background: var(--accent); width: 22px; }
+    .rail-item:hover{ color: var(--cyan); }
+  }
+
+  /* ---------- title block (signature element) ---------- */
+  .title-block{
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    position: relative;
+    padding: 0;
+    margin-bottom: 56px;
+    animation: draw-in .9s ease both;
+  }
+
+  @keyframes draw-in{
+    from{ opacity:0; transform: translateY(10px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .title-block::before{
+    content:"";
+    position:absolute;
+    inset: 6px;
+    border: 1px dashed var(--panel-border);
+    pointer-events:none;
+  }
+
+  .tb-main{
+    padding: 34px 30px 26px;
+    border-bottom: 1px solid var(--panel-border);
+  }
+
+  .tb-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+
+  .tb-name{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 54px);
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    line-height: 1.02;
+  }
+
+  .tb-role{
+    color: var(--ink-dim);
+    font-size: 16px;
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  .tb-fields{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 640px){
+    .tb-fields{ grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .tb-field{
+    padding: 16px 20px;
+    border-right: 1px solid var(--panel-border);
+    border-top: 1px solid var(--panel-border);
+  }
+  .tb-field:nth-child(2n){ border-right: none; }
+  @media (min-width: 640px){
+    .tb-field:nth-child(2n){ border-right: 1px solid var(--panel-border); }
+    .tb-field:nth-child(4n){ border-right: none; }
+  }
+
+  .tb-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+
+  .tb-value{
+    font-size: 13.5px;
+    color: var(--ink);
+    margin:0;
+    word-break: break-word;
+  }
+
+  .tb-value a{
+    color: var(--cyan);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(121,214,232,0.35);
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .tb-value a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- sections ---------- */
+  section{
+    margin-bottom: 52px;
+    scroll-margin-top: 40px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  section.in-view{ opacity: 1; transform: translateY(0); }
+
+  .sec-head{
+    display:flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .sec-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    white-space:nowrap;
+  }
+
+  .sec-line{
+    flex:1;
+    height:1px;
+    background: linear-gradient(90deg, var(--panel-border), transparent);
+  }
+
+  .sec-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .sec-body{ padding-left: 0; }
+  @media (min-width: 640px){
+    .sec-body{ padding-left: 30px; border-left: 1px dashed var(--panel-border); margin-left: 3px; }
+  }
+
+  p.lead{
+    color: var(--ink-dim);
+    line-height: 1.7;
+    font-size: 15px;
+    max-width: 68ch;
+    margin: 0;
+  }
+
+  /* education card */
+  .edu-card{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    padding: 22px 24px;
+  }
+  @media (min-width: 640px){
+    .edu-card{ grid-template-columns: 160px 1fr; gap: 24px; align-items:start; }
+  }
+
+  .edu-years{
+    font-family:'IBM Plex Mono', monospace;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  .edu-school{
+    color: var(--ink-dim);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .edu-degree{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    margin: 0 0 8px;
+  }
+  .edu-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 10px 22px;
+    margin-top: 10px;
+  }
+  .edu-meta div{
+    font-size: 12.5px;
+    color: var(--ink-dim);
+  }
+  .edu-meta span{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    color: var(--ink);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  /* skills */
+  .skill-group{
+    margin-bottom: 16px;
+  }
+  .skill-group:last-child{ margin-bottom:0; }
+  .skill-cat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin: 0 0 9px;
+  }
+  .tag-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    padding: 6px 12px;
+    border: 1px solid var(--panel-border);
+    color: var(--ink);
+    background: transparent;
+    cursor: default;
+    transition: all .2s ease;
+    position:relative;
+  }
+  .tag:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+  }
+
+  /* lists */
+  ul.plain{
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  ul.plain li{
+    position:relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    color: var(--ink-dim);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  ul.plain li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top: 8px;
+    width: 8px;
+    height: 1px;
+    background: var(--accent);
+  }
+  ul.plain li strong{ color: var(--ink); font-weight:600; }
+
+  /* two column for certs/interest */
+  .split{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 640px){
+    .split{ grid-template-columns: 1fr 1fr; }
+  }
+
+  /* footer stamp */
+  .stamp{
+    margin-top: 70px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--panel-border);
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.06em;
+  }
+
+  /* print */
+  @media print{
+    body{ background:#fff !important; color:#111; }
+    .rail{ display:none !important; }
+    .sheet{ padding: 0 20px; max-width:100%; }
+    section{ opacity:1 !important; transform:none !important; }
+    .title-block, .edu-card, .tag{ border-color:#999 !important; background:#fff !important; }
+    .tb-value a{ color:#111 !important; }
+    .sec-title, .tb-name, .edu-degree{ color:#111; }
+    p.lead, .edu-meta div, ul.plain li{ color:#333; }
+    .sec-num, .tb-eyebrow, .edu-years{ color:#555; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="rail" id="rail">
+  <button class="rail-item" data-target="#about"><span class="tick"></span>ABOUT</button>
+  <button class="rail-item" data-target="#education"><span class="tick"></span>EDU</button>
+  <button class="rail-item" data-target="#skills"><span class="tick"></span>SKILLS</button>
+  <button class="rail-item" data-target="#activities"><span class="tick"></span>ACTIVITY</button>
+  <button class="rail-item" data-target="#certs"><span class="tick"></span>CERTS</button>
+  <button class="rail-item" data-target="#objective"><span class="tick"></span>GOAL</button>
+</nav>
+
+<div class="sheet">
+
+  <div class="title-block">
+    <div class="tb-main">
+      <p class="tb-eyebrow">RÉSUMÉ · SHEET 1 OF 1</p>
+      <h1 class="tb-name">Krish Menpara</h1>
+      <p class="tb-role">Computer Engineering student, V.V.P. Engineering College — building toward a software development internship.</p>
+    </div>
+    <div class="tb-fields">
+      <div class="tb-field">
+        <p class="tb-label">Location</p>
+        <p class="tb-value">Rajkot, Gujarat</p>
+      </div>
+      <div class="tb-field">
+        <p class="tb-label">Phone</p>
+        <p class="tb-value">+91 81601 52721</p>
+      </div>
+      <div class="tb-field">
+        <p class="tb-label">Email</p>
+        <p class="tb-value"><a href="mailto:krishmenpara5223@gmail.com">krishmenpara5223@gmail.com</a></p>
+      </div>
+      <div class="tb-field">
+        <p class="tb-label">LinkedIn</p>
+        <p class="tb-value"><a href="https://www.linkedin.com/in/krish-menpara" target="_blank" rel="noopener">/in/krish-menpara</a></p>
+      </div>
+      <div class="tb-field">
+        <p class="tb-label">GitHub</p>
+        <p class="tb-value"><a href="https://github.com/krishmenpara5223-lang" target="_blank" rel="noopener">krishmenpara5223-lang</a></p>
+      </div>
+      <div class="tb-field">
+        <p class="tb-label">CPI</p>
+        <p class="tb-value">8.68 / 10</p>
+      </div>
+      <div class="tb-field">
+        <p class="tb-label">Graduating</p>
+        <p class="tb-value">2028</p>
+      </div>
+      <div class="tb-field">
+        <p class="tb-label">University</p>
+        <p class="tb-value">Gujarat Technological University</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="sec-head">
+      <span class="sec-num mono">SEC.01</span>
+      <span class="sec-line"></span>
+      <h2 class="sec-title">About</h2>
+    </div>
+    <div class="sec-body">
+      <p class="lead">Computer Engineering student at V.V.P. Engineering College, Rajkot, graduating in 2028. Skilled in C, Java, JavaScript, HTML, CSS, DSA, and DBMS. Passionate about problem-solving and continuous learning — seeking an internship to gain practical, real-world experience and build a strong foundation for a career in software development.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head">
+      <span class="sec-num mono">SEC.02</span>
+      <span class="sec-line"></span>
+      <h2 class="sec-title">Education</h2>
+    </div>
+    <div class="sec-body">
+      <div class="edu-card">
+        <div>
+          <div class="edu-years mono">2024 — 2028</div>
+          <div class="edu-school">V.V.P. Engineering College</div>
+        </div>
+        <div>
+          <p class="edu-degree">Bachelor of Engineering, Computer Engineering</p>
+          <div class="edu-meta">
+            <div>Affiliation<span>Gujarat Technological University</span></div>
+            <div>CPI<span>8.68 / 10</span></div>
+            <div>Status<span>2nd year, in progress</span></div>
+            <div>Expected<span>2028</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <span class="sec-num mono">SEC.03</span>
+      <span class="sec-line"></span>
+      <h2 class="sec-title">Skills</h2>
+    </div>
+    <div class="sec-body">
+      <div class="skill-group">
+        <p class="skill-cat">Programming Languages</p>
+        <div class="tag-row">
+          <span class="tag">C</span><span class="tag">Java</span><span class="tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-cat">Web Technologies</p>
+        <div class="tag-row">
+          <span class="tag">HTML</span><span class="tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-cat">Database &amp; Core Concepts</p>
+        <div class="tag-row">
+          <span class="tag">DBMS</span><span class="tag">Data Structures</span><span class="tag">Algorithms</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-cat">Soft Skills</p>
+        <div class="tag-row">
+          <span class="tag">Problem Solving</span><span class="tag">Teamwork</span><span class="tag">Communication</span><span class="tag">Continuous Learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="activities">
+    <div class="sec-head">
+      <span class="sec-num mono">SEC.04</span>
+      <span class="sec-line"></span>
+      <h2 class="sec-title">Activities</h2>
+    </div>
+    <div class="sec-body">
+      <ul class="plain">
+        <li><strong>Business Development Course</strong> — completed on Udemy to sharpen professional and communication skills.</li>
+        <li><strong>Research Paper Writing on Data Mining</strong> — contributed as part of an academic research activity.</li>
+        <li><strong>Programming Skills Events</strong> — participated in competitions organized by the college.</li>
+        <li><strong>Peer Collaboration</strong> — worked with classmates on academic and technical projects to build teamwork and project management skills.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="sec-head">
+      <span class="sec-num mono">SEC.05</span>
+      <span class="sec-line"></span>
+      <h2 class="sec-title">Certifications &amp; Interests</h2>
+    </div>
+    <div class="sec-body">
+      <div class="split">
+        <div>
+          <p class="skill-cat">Certifications</p>
+          <ul class="plain">
+            <li>Business Development Course</li>
+            <li>Technical Quiz Participation Certificate</li>
+            <li>Research Paper Writing on Data Mining</li>
+            <li>Programming Skills Event Participation Certificate</li>
+          </ul>
+        </div>
+        <div>
+          <p class="skill-cat">Interests</p>
+          <ul class="plain">
+            <li>Software Development</li>
+            <li>Web Development</li>
+            <li>Problem Solving</li>
+            <li>Learning Emerging Technologies</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="objective">
+    <div class="sec-head">
+      <span class="sec-num mono">SEC.06</span>
+      <span class="sec-line"></span>
+      <h2 class="sec-title">Career Objective</h2>
+    </div>
+    <div class="sec-body">
+      <p class="lead">Motivated Computer Engineering student seeking an internship to leverage technical skills in programming and web development, gain practical industry experience, and contribute to innovative projects while fostering professional growth and continuous learning.</p>
+    </div>
+  </section>
+
+  <div class="stamp">
+    <span>DRAWN BY: K. MENPARA</span>
+    <span>REV: 01</span>
+    <span>SCALE: N/A</span>
+  </div>
+
+</div>
+
+<script>
+  // scrollspy for rail
+  const items = document.querySelectorAll('.rail-item');
+  const sections = document.querySelectorAll('section');
+
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+      const el = document.querySelector(item.dataset.target);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = '#' + entry.target.id;
+      const rail = document.querySelector('.rail-item[data-target="'+id+'"]');
+      if(!rail) return;
+      if(entry.isIntersecting){
+        items.forEach(i => i.classList.remove('active'));
+        rail.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  sections.forEach(s => {
+    spyObserver.observe(s);
+    revealObserver.observe(s);
+  });
+</script>
+
+</body>
+</html>
